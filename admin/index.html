@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="api-base" content="../api/">
+    <meta name="robots" content="noindex, nofollow">
+    <title>DevoShop Admin Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-background" aria-hidden="true">
+        <span class="glow glow-a"></span>
+        <span class="glow glow-b"></span>
+        <span class="grid-overlay"></span>
+    </div>
+
+    <div class="admin-frame">
+        <section id="loginView" class="auth-view">
+            <div class="auth-card">
+                <div class="auth-intro">
+                    <img src="../assets/images/logo.svg" alt="DevoShop logo" class="auth-logo">
+                    <p class="eyebrow">Operations Console</p>
+                    <h1>Run the DevoShop storefront from one polished control room.</h1>
+                    <p class="auth-copy">Track sales momentum, manage digital products, review order flow, and update storefront settings without leaving this page.</p>
+                </div>
+
+                <form id="loginForm" class="auth-form" novalidate>
+                    <label class="field-group" for="loginUsername">
+                        <span>Username</span>
+                        <input id="loginUsername" name="username" type="text" autocomplete="username" placeholder="admin" required>
+                    </label>
+
+                    <label class="field-group" for="loginPassword">
+                        <span>Password</span>
+                        <input id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required>
+                    </label>
+
+                    <button type="submit" class="primary-btn primary-btn-wide">Sign In</button>
+                    <p id="loginMessage" class="feedback-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

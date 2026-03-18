@@ -1,0 +1,7 @@
+<svg width="94" height="28" viewBox="0 0 94 28" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="paypalTitle">
+    <title id="paypalTitle">PayPal</title>
+    <rect width="94" height="28" rx="8" fill="#ffffff"/>
+    <path d="M15.3 5.8H22.9C25.8 5.8 27.6 7.5 27.2 10.5C26.6 14.1 23.8 15.8 20.4 15.8H18.5L17.4 22H13.2L15.3 5.8Z" fill="#003087"/>
+    <path d="M20.2 8H27.2C29.8 8 31.1 9.7 30.7 12.1C30.2 15 27.9 16.4 25.3 16.4H22.8L21.8 22H18L19 16.4H23.6C24.8 16.4 25.8 15.5 26 14.2C26.2 12.9 25.6 12.1 24.4 12.1H19.5L20.2 8Z" fill="#009CDE"/>
+    <text x="34" y="18.3" fill="#003087" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700">PayPal</text>
+</svg>

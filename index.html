@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="api-base" content="./api/">
+    <title>DevoShop - Source Code Marketplace</title>
+    <meta name="description" content="Buy premium source code products on DevoShop. Secure PayPal checkout and instant unlock download after successful payment.">
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+    <link rel="canonical" href="./">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DevoShop - Source Code Marketplace">
+    <meta property="og:description" content="Buy premium source code products with secure PayPal checkout and instant downloads.">
+    <meta property="og:url" content="./">
+    <meta property="og:image" content="assets/images/logo.svg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DevoShop - Source Code Marketplace">
+    <meta name="twitter:description" content="Buy premium source code products with secure PayPal checkout and instant downloads.">
+    <meta name="twitter:image" content="assets/images/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/store.css">
+</head>
+<body>
+    <div class="ambient-layer" aria-hidden="true">
+        <span class="orb orb-1"></span>
+        <span class="orb orb-2"></span>
+        <span class="orb orb-3"></span>
+    </div>
+
+    <header class="site-header">
+        <div class="brand-wrap">
+            <img id="brandLogo" class="brand-logo" src="assets/images/logo.svg" alt="DevoShop logo" draggable="false">
+            <div>
+                <p id="storeName" class="store-name">DevoShop</p>
+                <p id="storeTagline" class="store-tagline">Premium Digital Products</p>
+            </div>
+        </div>
+        <button id="cartButton" class="cart-button" aria-label="Open cart" type="button">
+            <span class="cart-icon" aria-hidden="true">Cart</span>
+            <span id="cartCount" class="cart-count">0</span>
+        </button>
+    </header>
+
+    <main class="store-layout">
+        <section class="hero">
+            <p class="eyebrow">Digital Marketplace</p>
+            <h1>Build faster with curated design, code, and creative assets.</h1>
+            <p>Browse source code products, unlock with PayPal, and download instantly after payment.</p>
+        </section>
+
+        <p id="storeNotice" class="store-notice" hidden></p>
+
+        <section class="filters" aria-label="Catalog filters">
+            <label class="field-wrap" for="searchInput">
+                <span>Search</span>
+                <input id="searchInput" type="search" placeholder="Find a product...">
+            </label>
+            <label class="field-wrap" for="categorySelect">
+                <span>Category</span>
+                <select id="categorySelect">
+                    <option value="all">All categories</option>
+                </select>
+            </label>
+        </section>
+
+        <section>
+            <div id="productGrid" class="product-grid"></div>
+        </section>
+    </main>
+
+    <div id="cartBackdrop" class="backdrop" hidden></div>
+    <aside id="cartDrawer" class="cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <header class="drawer-header">
+            <h2 id="cartTitle">Your Cart</h2>
+            <button id="closeCartButton" class="icon-btn" type="button" aria-label="Close cart">Close</button>
+        </header>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <footer class="drawer-footer">
+            <div class="order-summary">
+                <p><span>Items</span><strong id="cartItemsCount">0</strong></p>
+                <p><span>Total</span><strong id="cartTotal">$0.00</strong></p>
+            </div>
+
+            <div class="checkout-panel">
+                <h3>Checkout</h3>
+                <div class="payment-method" aria-label="Payment method PayPal">
+                    <span id="paymentMethodLabel">Payment method</span>
+                    <img src="assets/images/paypal-logo.svg" alt="PayPal">
+                </div>
+                <label class="field-wrap compact" for="customerName">
+                    <span>Name (optional)</span>
+                    <input id="customerName" type="text" autocomplete="name" placeholder="Use PayPal payer name">
+                </label>
+                <label class="field-wrap compact" for="customerEmail">
+                    <span>Email (optional)</span>
+                    <input id="customerEmail" type="email" autocomplete="email" placeholder="Use PayPal payer email">
+                </label>
+                <div id="paypalButtonContainer" class="paypal-container"></div>
+                <p id="checkoutMessage" class="checkout-message" role="status" aria-live="polite"></p>
+            </div>
+        </footer>
+    </aside>
+
+    <div id="modalBackdrop" class="backdrop" hidden></div>
+    <section id="productModal" class="product-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-panel">
+            <button id="closeModalButton" class="icon-btn" type="button" aria-label="Close details">Close</button>
+            <div class="modal-content">
+                <img id="modalImage" src="assets/images/placeholder.svg" alt="Product preview">
+                <div>
+                    <p id="modalCategory" class="modal-category">General</p>
+                    <h2 id="modalTitle">Product name</h2>
+                    <p id="modalPrice" class="modal-price">$0.00</p>
+                    <article id="modalDescription" class="modal-description"></article>
+                    <button id="modalAddToCartButton" class="cta" type="button">Unlock</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/store.js"></script>
+</body>
+</html>

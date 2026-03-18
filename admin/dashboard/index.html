@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="api-base" content="../../api/">
+    <meta name="robots" content="noindex, nofollow">
+    <title>DevoShop Admin Dashboard</title>
+    <script>
+        (() => {
+            const token = window.sessionStorage.getItem("devoshop_admin_token");
+            if (!token) {
+                window.location.replace("../index.html?message=Please%20sign%20in%20first.");
+            }
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/admin.css">
+</head>
+<body>
+    <div class="admin-background" aria-hidden="true">
+        <span class="glow glow-a"></span>
+        <span class="glow glow-b"></span>
+        <span class="grid-overlay"></span>
+    </div>
+
+    <div class="admin-frame">
+        <div class="admin-app">
+            <aside class="admin-sidebar">
+                <div class="sidebar-brand">
+                    <img src="../../assets/images/logo.svg" alt="DevoShop logo" class="sidebar-logo">
+                    <div>
+                        <p class="sidebar-title">DevoShop Admin</p>
+                        <p class="sidebar-subtitle">Morph analytics and control</p>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav" aria-label="Admin sections">
+                    <button type="button" class="nav-link is-active" data-section="dashboard">Dashboard</button>
+                    <button type="button" class="nav-link" data-section="products">Products</button>
+                    <button type="button" class="nav-link" data-section="categories">Categories</button>
+                    <button type="button" class="nav-link" data-section="orders">Orders</button>
+                    <button type="button" class="nav-link" data-section="settings">Settings</button>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <p class="sidebar-note">Admin actions are routed through the protected API session.</p>
+                    <button id="sidebarRefreshButton" type="button" class="secondary-btn">Refresh Data</button>
+                    <button id="logoutButton" type="button" class="ghost-btn">Logout</button>
+                </div>
+            </aside>
+
+            <main class="admin-main">
+                <p id="adminMessage" class="admin-message" hidden></p>
+
+                <section id="section-dashboard" class="admin-section is-active">
+                    <div id="metricsGrid" class="metric-grid"></div>
+
+                    <div class="dashboard-grid dashboard-grid-single">
+                        <article class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">Last 30 Days</p>
+                                    <h3>Revenue Momentum</h3>
+                                </div>
+                            </div>
+                            <div id="revenueChart" class="chart-shell"></div>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <article class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">Leaderboard</p>
+                                    <h3>Top Products</h3>
+                                </div>
+                            </div>
+                            <div id="topProductsList" class="list-stack"></div>
+                        </article>
+
+                        <article class="panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">Watchlist</p>
+                                    <h3>Recent Orders</h3>
+                                </div>
+                            </div>
+                            <div id="recentOrdersList" class="list-stack"></div>
+                        </article>
+                    </div>
+                </section>
+
+                <section id="section-products" class="admin-section">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Catalog</p>
+                            <h2>Product Management</h2>
+                        </div>
+                        <div class="section-tools">
+                            <input id="productSearchInput" class="compact-input" type="search" placeholder="Search products">
+                            <button id="newProductButton" type="button" class="secondary-btn">Create Product</button>
+                        </div>
+                    </div>
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Product List</p>
+                                <h3>Catalog Items</h3>
+                            </div>
+                        </div>
+                        <div id="productsTable" class="table-shell"></div>
+                    </article>
+                </section>
+
+                <section id="section-orders" class="admin-section">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Transactions</p>
+                            <h2>Order Management</h2>
+                        </div>
+                        <div class="section-tools">
+                            <select id="orderFilterSelect" class="compact-input">
+                                <option value="all">All statuses</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="PAID">Paid</option>
+                                <option value="DELIVERED">Delivered</option>
+                                <option value="REFUNDED">Refunded</option>
+                            </select>
+                            <button id="reloadOrdersButton" type="button" class="secondary-btn">Reload Orders</button>
+                        </div>
+                    </div>
+
+                    <div class="split-grid">
+                        <article class="panel">
+                            <div id="ordersTable" class="table-shell"></div>
+                        </article>
+
+                        <article class="panel form-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">Detail</p>
+                                    <h3>Selected Order</h3>
+                                </div>
+                            </div>
+
+                            <div id="orderDetail" class="detail-shell">
+                                <p class="empty-copy">Select an order to inspect its items and update fulfillment status.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section id="section-categories" class="admin-section">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Catalog</p>
+                            <h2>Category Management</h2>
+                        </div>
+                        <div class="section-tools">
+                            <button id="addCategoryButton" type="button" class="secondary-btn"><span class="btn-icon" aria-hidden="true">+</span> Add Category</button>
+                            <button id="openCategoryArchiveButton" type="button" class="ghost-btn"><span class="btn-icon" aria-hidden="true">&#128230;</span> Archive Storage</button>
+                        </div>
+                    </div>
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Category List</p>
+                                <h3>Manage Product Categories</h3>
+                            </div>
+                        </div>
+                        <p class="section-note">Categories are derived from products. Editing or archiving a category updates all products under that category.</p>
+                        <div id="categoriesTable" class="table-shell"></div>
+                    </article>
+                </section>
+
+                <section id="section-settings" class="admin-section">
+                    <div class="section-head">
+                        <div>
+                            <p class="eyebrow">Storefront</p>
+                            <h2>Settings</h2>
+                        </div>
+                    </div>
+
+                    <div class="split-grid settings-grid">
+                        <article class="panel form-panel settings-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">Configuration</p>
+                                    <h3>Store Settings</h3>
+                                </div>
+                            </div>
+
+                            <form id="settingsForm" class="stack-form settings-form">
+                                <label class="field-group" for="settingsStoreName">
+                                    <span>Store Name</span>
+                                    <input id="settingsStoreName" type="text" required>
+                                </label>
+
+                                <label class="field-group" for="settingsTagline">
+                                    <span>Tagline</span>
+                                    <input id="settingsTagline" type="text" required>
+                                </label>
+
+                                <label class="field-group" for="settingsCurrency">
+                                    <span>Currency</span>
+                                    <input id="settingsCurrency" type="text" maxlength="10" placeholder="USD">
+                                </label>
+
+                                <label class="field-group" for="settingsLogoUrl">
+                                    <span>Logo URL</span>
+                                    <input id="settingsLogoUrl" type="text" placeholder="/uploads/logo.svg">
+                                </label>
+
+                                <div class="upload-row settings-upload-row">
+                                    <label class="field-group" for="settingsLogoFile">
+                                        <span>Upload Logo</span>
+                                        <input id="settingsLogoFile" type="file" accept=".jpg,.jpeg,.png,.gif,.webp,.svg,image/*">
+                                    </label>
+                                    <button id="uploadLogoButton" type="button" class="secondary-btn">Upload</button>
+                                </div>
+
+                                <div class="form-actions settings-actions">
+                                    <button type="submit" class="primary-btn">Save Settings</button>
+                                </div>
+
+                                <p id="settingsFormMessage" class="feedback-message" role="status" aria-live="polite"></p>
+                            </form>
+                        </article>
+
+                        <article class="panel settings-preview-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">Preview</p>
+                                    <h3>Store Snapshot</h3>
+                                </div>
+                            </div>
+
+                            <div id="settingsPreview" class="settings-preview"></div>
+                        </article>
+                    </div>
+
+                    <article class="panel settings-activity-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">Timeline</p>
+                                <h3>Activity Logs</h3>
+                            </div>
+                        </div>
+                        <div id="settingsActivityLogs" class="activity-log-list"></div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div id="productModalBackdrop" class="admin-modal-backdrop" hidden></div>
+    <section id="productModal" class="admin-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="productFormTitle">
+        <article class="panel form-panel admin-modal-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Editor</p>
+                    <h3 id="productFormTitle">Create Product</h3>
+                </div>
+                <div class="modal-actions">
+                    <button id="resetProductButton" type="button" class="ghost-btn">Reset</button>
+                    <button id="closeProductModalButton" type="button" class="ghost-btn">Close</button>
+                </div>
+            </div>
+
+            <form id="productForm" class="stack-form product-form">
+                <input id="productId" type="hidden">
+
+                <div class="product-form-grid">
+                    <div class="product-media-column">
+                        <input id="productImageUrl" type="hidden" value="">
+
+                        <label class="field-group" for="productImageFile">
+                            <span>Upload Product Image</span>
+                            <input id="productImageFile" type="file" accept=".jpg,.jpeg,.png,.gif,.webp,.svg,image/*">
+                        </label>
+
+                        <p class="helper-copy">Selecting a file uploads it automatically and sets the image URL.</p>
+
+                        <div class="preview-tile">
+                            <span class="preview-label">Image preview</span>
+                            <img id="productImagePreview" src="../../assets/images/placeholder.svg" alt="Product preview">
+                        </div>
+
+                        <label class="field-group" for="productDescription">
+                            <span>Description</span>
+                            <textarea id="productDescription" rows="5" required></textarea>
+                        </label>
+                    </div>
+
+                    <div class="product-details-column">
+                        <label class="field-group" for="productTitle">
+                            <span>Title</span>
+                            <input id="productTitle" type="text" required>
+                        </label>
+
+                        <label class="field-group" for="productCategory">
+                            <span>Category</span>
+                            <select id="productCategory">
+                                <option value="general">general</option>
+                            </select>
+                        </label>
+
+                        <label class="field-group" for="productPrice">
+                            <span>Price</span>
+                            <input id="productPrice" type="number" min="0" step="1" inputmode="numeric" required>
+                        </label>
+
+                        <input id="productFileUrl" type="hidden" value="">
+
+                        <label class="field-group" for="productSourceFile">
+                            <span>Upload Source ZIP</span>
+                            <input id="productSourceFile" type="file" accept=".zip,application/zip,application/x-zip-compressed">
+                        </label>
+
+                        <label class="field-group" for="productFileUrlDisplay">
+                            <span>Linked Source File</span>
+                            <input id="productFileUrlDisplay" type="text" placeholder="/uploads/product-source.zip" readonly>
+                        </label>
+
+                        <p class="helper-copy">Source ZIP is required for checkout unlock and auto-download.</p>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-btn">Save Product</button>
+                    <button id="deleteProductButton" type="button" class="danger-btn" disabled>Delete</button>
+                </div>
+
+                <p id="productFormMessage" class="feedback-message" role="status" aria-live="polite"></p>
+            </form>
+        </article>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+</html>
+﻿
